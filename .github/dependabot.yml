@@ -1,0 +1,15 @@
+# Weekly check for outdated packages. Security fixes open their own pull requests straight away.
+# Nothing merges by itself; Bill reviews every pull request.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Pacific/Auckland"
+    open-pull-requests-limit: 5
+    groups:
+      routine-updates:
+        applies-to: version-updates
+        patterns: ["*"]
